@@ -1,0 +1,372 @@
+models.py  dabord 
+
+from django.db import models 
+from django.contrib.auth.models import User
+
+
+
+class Fichier(models.Model):
+    titre = models.CharField(max_length=255)
+    description = models.TextField(blank=True)
+    fichier = models.FileField(upload_to='fichiers/')
+    utilisateur = models.ForeignKey(User, on_delete=models.CASCADE)
+    date_partage = models.DateTimeField(auto_now_add=True, null=True)
+
+    def __str__(self):
+        return self.fichier.name
+
+
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
+    photo = models.ImageField(upload_to='photos_profil/', default='default.jpg')
+    bio = models.TextField(blank=True)
+
+    def __str__(self):
+        return self.user.username
+
+class DemandeAcces(models.Model):
+    EN_ATTENTE = 'en_attente'
+    ACCEPTE = 'accepte'
+    REFUSE = 'refuse'
+
+    STATUT_CHOICES = [
+        (EN_ATTENTE, 'En attente'),
+        (ACCEPTE, 'Acceptée'),
+        (REFUSE, 'Refusée'),
+    ]
+
+    demandeur = models.ForeignKey(User, related_name='demandes_faites', on_delete=models.CASCADE)
+    proprietaire = models.ForeignKey(User, related_name='demandes_recues', on_delete=models.CASCADE)
+    fichier = models.ForeignKey(Fichier, on_delete=models.CASCADE)
+    date_demande = models.DateTimeField(auto_now_add=True)
+    statut = models.CharField(max_length=20, choices=STATUT_CHOICES, default=EN_ATTENTE)
+
+    def __str__(self):
+        return f"Demande de {self.demandeur} à {self.proprietaire} pour {self.fichier} ({self.get_statut_display()})"
+
+class Like(models.Model):
+    utilisateur = models.ForeignKey(User, on_delete=models.CASCADE)
+    fichier = models.ForeignKey(Fichier, on_delete=models.CASCADE)
+    date = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('utilisateur', 'fichier')  # Un seul like par utilisateur par fichier
+
+    def __str__(self):
+        return f"{self.utilisateur.username} aime {self.fichier.titre}"
+
+
+views.py maintenant
+
+
+    from django.shortcuts import render, redirect
+from .models import Fichier
+from django.shortcuts import get_object_or_404 
+from .forms import FichiersForm
+from .forms import Fichier
+from django.contrib.auth.decorators import login_required
+from .forms import CustomUserCreationForm
+from django.shortcuts import redirect
+from django.contrib.auth import login
+from django.shortcuts import render
+from django.contrib.auth.views import LoginView
+from django.urls import reverse_lazy
+from django.contrib import messages
+from django.shortcuts import render, get_object_or_404
+from django.contrib.auth.models import User
+from .import views
+from django.shortcuts import render, get_object_or_404, redirect
+from django.shortcuts import get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404, redirect
+from .models import Fichier
+from django.contrib.auth.decorators import login_required
+from .models import DemandeAcces
+from .forms import UserProfileForm
+from django.http import HttpResponse, HttpResponseForbidden
+from .models import Profile
+from .forms import FichierForm
+from .models import Fichier, Like
+from django.contrib.auth.decorators import login_required
+from django.http import FileResponse
+
+
+# Create your views here.
+def home(request):
+    utilisateur = request.user
+    return render(request, 'home.html', {'utilisateur':utilisateur})
+def choix_view(request):
+    return render(request, 'choix.html')
+def home_view(request):
+    return render(request, 'home.html')
+
+@login_required
+@login_required
+def profile_view(request, username):
+    user_profile = get_object_or_404(User, username=username)
+    fichiers = Fichier.objects.filter(utilisateur=user_profile)
+    profile = get_object_or_404(Profile, user=user_profile)  # ← ajoute ceci !
+
+    demandes = []
+    if request.user == user_profile:
+        demandes = DemandeAcces.objects.filter(proprietaire=request.user, statut='en_attente')
+
+
+    context = {
+        'user_profile': user_profile,
+        'profile': profile,  # ← et ça !
+        'fichiers': fichiers,
+        'demandes': demandes,
+    }
+    return render(request, 'profile.html', context)
+
+    
+
+@login_required
+def edit_profile(request, username):
+    user = get_object_or_404(User, username=username)
+
+    if request.user != user:
+        return HttpResponseForbidden("Tu n'as pas le droit de modifier ce profil.")
+
+    # Crée ou récupère le profil lié à l'utilisateur
+    profile, created = Profile.objects.get_or_create(user=user)
+
+    if request.method == 'POST':
+        form = UserProfileForm(request.POST, request.FILES, instance=profile)
+        if form.is_valid():
+            form.save()
+            return redirect('profile', username=username)
+    else:
+        form = UserProfileForm(instance=profile)
+
+    return render(request, 'edit_profile.html', {'form': form})
+
+
+ 
+
+@login_required
+def demander_acces(request, fichier_id):
+    fichier = get_object_or_404(Fichier, id=fichier_id)
+
+    # ✅ Création d'une demande d'accès complète
+    demande = DemandeAcces.objects.create(
+        demandeur=request.user,
+        fichier=fichier,
+        proprietaire=fichier.utilisateur  # ✅ On récupère bien le proprio du fichier
+    )
+
+    return redirect('home')
+@login_required
+def demandes_recues(request):
+    demandes = DemandeAcces.objects.filter(proprietaire=user_profile.user, statut='en_attente')
+
+    return render(request, 'demandes_recues.html', {'demandes': demandes})
+
+
+    return render(request, 'demandes_recues.html', {'demandes': demandes})
+
+@login_required
+def accepter_demande(request, demande_id):
+    demande = get_object_or_404(DemandeAcces, id=demande_id, proprietaire=request.user)
+    demande.statut = 'accepte'
+    demande.save()
+    return redirect('profile', username=request.user.username)
+
+def like_fichier(request, fichier_id):
+    fichier = get_object_or_404(Fichier, id=fichier_id)
+    utilisateur = request.user
+
+    # Vérifie si le like existe déjà
+    if Like.objects.filter(fichier=fichier, utilisateur=utilisateur).exists():
+        Like.objects.filter(fichier=fichier, utilisateur=utilisateur).delete()
+    else:
+        Like.objects.create(fichier=fichier, utilisateur=utilisateur)
+
+    return redirect('home')
+
+@login_required
+def refuser_demande(request, demande_id):
+    demande = get_object_or_404(DemandeAcces, id=demande_id, proprietaire=request.user)
+    demande.statut = 'refuse'
+    demande.save()
+    return redirect('profile', username=request.user.username)
+
+def register(request):
+    if request.method == 'POST':
+        form =CustomUserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = CustomUserCreationForm()
+    return render(request, 'register.html', {'form':form})
+
+class NewLoginView(LoginView):
+    template_name = 'new_login.html'
+
+    
+@login_required
+def index(request):
+    fichier = Fichier.objects.all().order_by('-date_partage')
+    utilisateur = request.user
+    return render(request, 'home.html', {'fichier': fichier, 'utilisateur': utilisateur})
+
+@login_required
+def telecharger_fichier(request, fichier_id):
+    fichier = get_object_or_404(Fichier, id=fichier_id)
+
+    if fichier.utilisateur == request.user or DemandeAcces.objects.filter(
+        fichier=fichier,
+        demandeur=request.user,
+        statut='accepte'
+    ).exists():
+        return FileResponse(fichier.fichier.open(), as_attachment=True)
+    
+    return HttpResponseForbidden("Tu ne peux pas télécharger ce fichier.")
+
+
+@login_required
+def create_fichier(request):
+    if request.method == 'POST':
+        form = FichiersForm(request.POST, request.FILES)
+        if form.is_valid():
+            fichier = form.save(commit=False)
+            fichier.utilisateur = request.user
+            fichier.save()
+            return redirect('home')
+    else:
+        form = FichiersForm()
+    return render(request, 'create.html', {'form': form})
+
+    if form.is_valid():
+        fichier = form.save(commit=False)
+        fichier.utilisateur = request.user
+        fichier.save()
+
+
+        
+@login_required
+def delete_fichier(request, pk):
+    fichier = get_object_or_404(Fichier, pk=pk)
+    fichier.delete()
+    return redirect('home')
+
+
+
+@login_required
+def voir_fichier(request, fichier_id):
+    fichier = get_object_or_404(Fichier, id=fichier_id)
+
+    # L'utilisateur est le propriétaire
+    if fichier.utilisateur == request.user:
+        return render(request, 'voir_fichier.html', {'fichier': fichier})
+
+    # Vérifie si la demande a été acceptée
+    demande_valide = DemandeAcces.objects.filter(
+        fichier=fichier,
+        demandeur=request.user,
+        statut='accepte'
+    ).exists()
+
+    if demande_valide:
+        return render(request, 'voir_fichier.html', {'fichier': fichier})
+    
+    return HttpResponseForbidden("Tu n'as pas accès à ce fichier.")
+
+
+@login_required
+def partager_fichier(request, fichier_id):
+    fichier = get_object_or_404(Fichier, id=fichier_id, utilisateur=request.user)
+
+    # Récupère les amis avec demande acceptée
+    amis = User.objects.filter(
+    id__in=DemandeAcces.objects.filter(
+        fichier__utilisateur=request.user,
+        statut='accepte'
+    ).values_list('demandeur_id', flat=True)
+)
+
+    if request.method == 'POST':
+        form = PartageFichierForm(request.POST, instance=fichier)
+        form.fields['amis_autorises'].queryset = amis
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = PartageFichierForm(instance=fichier)
+        form.fields['amis_autorises'].queryset = amis
+
+    return render(request, 'partager_fichier.html', {'form': form, 'fichier': fichier})
+
+
+@login_required
+def modifier_fichier(request, fichier_id):
+    fichier = get_object_or_404(Fichier, id=fichier_id, utilisateur=request.user)
+
+    if request.method == 'POST':
+        form = FichierForm(request.POST, request.FILES, instance=fichier)
+        if form.is_valid():
+            form.save()
+            return redirect('home')  # ou 'profile' si tu veux le rediriger vers son profil
+    else:
+        form = FichierForm(instance=fichier)
+
+    return render(request, 'modifier_fichier.html', {'form': form, 'fichier': fichier})
+
+
+ et urls.py 
+
+ from django.urls import path
+from .views import index, create_fichier, delete_fichier 
+from django.conf import settings
+from django.conf.urls.static import static
+from django.urls import path, include
+from django.contrib.auth import views as auth_views
+from . import views
+#from .views import CustomLoginView
+from django.conf import settings
+from django.conf.urls.static import static
+from django.contrib import admin
+from .views import NewLoginView
+from django.contrib.auth.views import LogoutView
+
+
+
+
+urlpatterns = [
+    path('', views.choix_view, name='choix'),
+    path('create/', create_fichier, name='create'),
+    path('delete/<int:pk>/', delete_fichier, name='delete'),
+    path('login/', auth_views.LoginView.as_view(template_name='new_login.html'), name='new_login'),
+    path('logout/', LogoutView.as_view(next_page='choix'), name='logout'),
+    path('register/', views.register, name ='register'),
+    path('login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
+    path('', views.choix_view, name='choix'),
+    path('home/', views.index, name='home'),
+    path('connexion/', NewLoginView.as_view(), name='connexion'),
+    path('profile/<str:username>/', views.profile_view, name='profile'),
+    path('like/<int:fichier_id>/', views.like_fichier, name='like_fichier'),
+    path('demander-acces/<int:fichier_id>/', views.demander_acces, name='demander_acces'),
+    path('edit_profile/<str:username>/', views.edit_profile, name='edit_profile'),
+    path('demander_acces/<int:fichier_id>/', views.demander_acces, name='demander_acces'),
+    
+    path('demande/<int:demande_id>/accepter/', views.accepter_demande, name='accepter_demande'),
+    path('demande/<int:demande_id>/refuser/', views.refuser_demande, name='refuser_demande'),
+   
+    path('partager/<int:fichier_id>/', views.partager_fichier, name='partager_fichier'),
+    path('fichier/modifier/<int:fichier_id>/', views.modifier_fichier, name='modifier_fichier'),
+    path('fichier/<int:fichier_id>/voir/', views.voir_fichier, name='voir_fichier'),
+
+
+
+
+    
+]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+

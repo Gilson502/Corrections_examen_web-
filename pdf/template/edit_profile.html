@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block title %}Modifier mon profil{% endblock %}
+
+{% block content %}
+<!-- 🔥 Header à la Filemail (identique à home.html) -->
+
+
+<!-- 🌈 Formulaire stylé façon Filemail -->
+<div class="container my-5">
+  <div class="card shadow p-4 mx-auto" style="max-width: 480px; border-radius: 18px; background-color: #ffffff;">
+    <h4 class="mb-4 text-center text-dark fw-bold">Modifier mon profil</h4>
+
+    <!-- Photo de profil actuelle -->
+    <div class="text-center mb-3">
+      {% if user.profile.photo %}
+        <img src="{{ user.profile.photo.url }}" alt="Photo de profil"
+             class="rounded-circle shadow-sm"
+             style="width: 90px; height: 90px; object-fit: cover;">
+      {% else %}
+        <img src="{% static 'default.jpg' %}" alt="Photo par défaut"
+             class="rounded-circle shadow-sm"
+             style="width: 90px; height: 90px; object-fit: cover;">
+      {% endif %}
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+
+      <div class="mb-2">
+        <label for="{{ form.username.id_for_label }}" class="form-label small fw-semibold">Nom d'utilisateur</label>
+        {{ form.username|add_class:"form-control form-control-sm rounded-3 px-2 py-1" }}
+      </div>
+
+      <div class="mb-2">
+        <label for="{{ form.photo.id_for_label }}" class="form-label small fw-semibold">Photo de profil</label>
+        {{ form.photo|add_class:"form-control form-control-sm rounded-3 px-2 py-1" }}
+      </div>
+
+      <div class="mb-2">
+        <label for="{{ form.bio.id_for_label }}" class="form-label small fw-semibold">Bio</label>
+        {{ form.bio|add_class:"form-control form-control-sm rounded-3 px-2 py-1" }}
+        <script>
+          // Réduit le champ textarea s’il y a lieu
+          document.addEventListener("DOMContentLoaded", function () {
+            const bio = document.getElementById("id_bio");
+            if (bio) {
+              bio.rows = 3;
+            }
+          });
+        </script>
+      </div>
+
+      <div class="d-flex justify-content-between mt-3">
+        <a href="{% url 'profile' request.user.username %}" class="btn btn-sm btn-outline-secondary px-3">Annuler</a>
+        <button type="submit" class="btn btn-sm btn-warning px-3">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 🧼 Footer propre -->
+<footer class="bg-dark text-white text-center py-3 mt-5">
+  <small>&copy; 2025 GatyShare. Tous droits réservés.</small>
+</footer>
+{% endblock %}

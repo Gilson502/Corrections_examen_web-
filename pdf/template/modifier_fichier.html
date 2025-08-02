@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Modifier {{ fichier.titre }}{% endblock %}
+
+{% block content %}
+<style>
+
+    body{
+        background-color: #e4f2fa;
+    }
+  .filemail-container {
+    max-width: 400px;
+    max-height: 500px;
+    margin: 05px auto;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    background:white;
+  }
+
+  .filemail-title {
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+    padding-top: -12px;
+  }
+
+  .filemail-form label {
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #555;
+    margin: -20px;
+  }
+
+  .filemail-form input,
+  .filemail-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 20px;
+    font-size: 15px;
+    background-color:white;
+  }
+
+  /* 👇 Limite la hauteur du textarea */
+  .filemail-form textarea {
+    height: 70px; /* Tu peux ajuster (80, 120, etc.) */
+    resize: vertical; /* Permet à l'utilisateur de l’agrandir s’il veut */
+  }
+
+  .filemail-form button {
+    background-color: #ff9800;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    padding-top: -6px;
+  }
+
+  .filemail-form button:hover {
+    background-color: #e68900;
+  }
+</style>
+
+
+<div class="filemail-container">
+  <h2 class="filemail-title">Modifier le fichier</h2>
+  <form method="POST" enctype="multipart/form-data" class="filemail-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Enregistrer les modifications</button>
+  </form>
+</div>
+{% endblock %}

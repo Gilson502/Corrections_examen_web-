@@ -1,0 +1,365 @@
+<!DOCTYPE html>  
+{% load static %}  
+<html lang="en">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width,
+ initial-scale=1.0" />  
+  <title>Liste des fichiers</title>  
+  <link rel="stylesheet" href="{% static 'css/mdb.min.css' %}">  
+  <link rel="stylesheet" href="{% static 'webfonts/all.min.css' %}">  
+  <style>  
+    body {  
+      margin: 0;  
+      font-family: 'Segoe UI', sans-serif;  
+      background-color: #ececec;  
+    }  
+    header {  
+      background-color: #000000; /* noir bien profond */  
+      color: white;  
+      padding: 10px 30px;  
+      position: fixed;  
+      top: 0;  
+      width: 100%;  
+      height: 60px;
+      z-index: 999; 
+      position: fixed; 
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      box-shadow: none !important; /* pas d'ombre */  
+      border-bottom: 1px solid #000000;  
+    }  
+    header .head{
+      display: flex;
+      
+
+    }
+     .logo {  
+      font-weight: bold;  
+      font-size: 22px;  
+      font-family: 'Segoe UI Black', sans-serif;  
+      letter-spacing: 2px;  
+      color: #FFD700; /* jaune or, style logo */  
+      display: flex;  
+      align-items: center;  
+    }  
+    
+    header .logo::before {  
+      /* petit logo dossier avant G SHARE */  
+      margin-right: 8px;  
+      font-size: 28px;  
+    }  
+    nav a {  
+      color: white;  
+      margin-left: 20px;  
+      text-decoration: none;  
+      font-weight: 600;  
+      display: flex;  
+      align-items: center;  
+      gap: 6px;  
+      font-size: 14px;  
+    }  
+    
+    
+    .menu a{
+      justify-content: space-between;
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      text-decoration: none;
+      font-size: 30px;
+      color:  white;
+    }
+    nav a i {  
+      font-size: 18px;  
+      /* icônes blanches bien nettes */  
+    }  
+    nav a:hover {  
+      color: #FFD700; /* jaune or au survol */  
+    }  
+    .container {  
+      padding-top: 80px; /* moins haut car header moins gros */  
+      max-width: 900px;  
+      margin: auto;  
+    }  
+    .card {  
+      background-color: white;  
+      border-radius: 12px;  
+      padding: 20px 30px;  
+      box-shadow: none !important; /* pas d'ombre du tout */  
+    }  
+    /* Affichage des fichiers 2 par 2 en grille */
+    ul.list-group {  
+      display: grid;  
+      grid-template-columns: repeat(2, 1fr);  
+      gap: 15px 20px;  
+      padding-left: 0;  
+      list-style: none;  
+      margin-bottom: 0;  
+    }  
+    .list-group-item {  
+      background-color: #f8f9fa;  
+      border-radius: 12px;  
+      padding: 15px 20px;  
+      margin-bottom: 0;  
+      box-shadow: none !important;  
+      display: flex;  
+      flex-direction: column;  
+      align-items: center;  
+      text-align: center;  
+      gap: 8px;  
+      border: 1px solid #ddd;  
+    }  
+    /* Icônes fichiers style Windows (plus carrées et nettes) */
+    .list-group-item i.fas.fa-file-pdf {  
+      color: #d84545; /* rouge Windows PDF */  
+      font-size: 40px;  
+      border: 2px solid #d84545;  
+      border-radius: 6px;  
+      padding: 8px;  
+      background: #fff0f0;  
+    }  
+    .list-group-item i.fas.fa-file-word {  
+      color: #2b579a;  
+      font-size: 40px;  
+      border: 2px solid #2b579a;  
+      border-radius: 6px;  
+      padding: 8px;  
+      background: #e3f0fb;  
+    }  
+    .list-group-item i.fas.fa-file-excel {  
+      color: #217346;  
+      font-size: 40px;  
+      border: 2px solid #217346;  
+      border-radius: 6px;  
+      padding: 8px;  
+      background: #e6f4ea;  
+    }  
+    .list-group-item i.fas.fa-file-powerpoint {  
+      color: #d24726;  
+      font-size: 40px;  
+      border: 2px solid #d24726;  
+      border-radius: 6px;  
+      padding: 8px;  
+      background: #fbe8e3;  
+    }  
+    .list-group-item i.fas.fa-file-image {  
+      color: #4a90e2;  
+      font-size: 40px;  
+      border: 2px solid #4a90e2;  
+      border-radius: 6px;  
+      padding: 8px;  
+      background: #e8f0fc;  
+    }  
+    .list-group-item i.fas.fa-file-archive {  
+      color: #777;  
+      font-size: 40px;  
+      border: 2px solid #777;  
+      border-radius: 6px;  
+      padding: 8px;  
+      background: #f5f5f5;  
+    }  
+    .list-group-item i.fas.fa-file-video {  
+      color: #3c3c3c;  
+      font-size: 40px;  
+      border: 2px solid #3c3c3c;  
+      border-radius: 6px;  
+      padding: 8px;  
+      background: #dcdcdc;  
+    }  
+    .list-group-item i.fas.fa-file-audio {  
+      color: #6c757d;  
+      font-size: 40px;  
+      border: 2px solid #6c757d;  
+      border-radius: 6px;  
+      padding: 8px;  
+      background: #e9ecef;  
+    }  
+    .list-group-item i.fas.fa-file {  
+      color: #6c757d;  
+      font-size: 40px;  
+      border: 2px solid #6c757d;  
+      border-radius: 6px;  
+      padding: 8px;  
+      background: #f0f0f0;  
+    }  
+    /* Titres fichiers centrés */
+    .list-group-item h5 {  
+      margin: 10px 0 5px;  
+      font-weight: 700;  
+      font-size: 18px;  
+      color: #333;  
+    }  
+    .list-group-item p {  
+      font-size: 14px;  
+      color: #555;  
+      margin-bottom: 8px;  
+    }  
+    /* Boutons boutons boutons */
+    .btn-success {  
+      background-color: #f3d03e; /* jaune vif */  
+      color: #111;  
+      font-weight: 700;  
+      border: none;  
+      padding: 6px 14px;  
+      border-radius: 6px;  
+      transition: background-color 0.3s ease;  
+    }  
+    .btn-success:hover {  
+      background-color: #d4b30a;  
+      color: white;  
+    }  
+    .btn-primary {  
+      background-color: #4CAF50; /* vert */  
+      border: none;  
+      padding: 6px 14px;  
+      font-weight: 600;  
+      border-radius: 6px;  
+      color: white;  
+      font-size: 13px;  
+      margin-right: 6px;  
+      display: inline-flex;  
+      align-items: center;  
+      gap: 5px;  
+    }  
+    .btn-primary:hover {  
+      background-color: #3e8e41;  
+      color: white;  
+    }  
+    .btn-danger {  
+      background-color: #f28b82; /* rouge clair */  
+      border: none;  
+      padding: 6px 14px;  
+      font-weight: 600;  
+      border-radius: 6px;  
+      color: #700000;  
+      font-size: 13px;  
+      margin-right: 6px;  
+      display: inline-flex;  
+      align-items: center;  
+      gap: 5px;  
+    }  
+    .btn-danger:hover {  
+      background-color: #e55353;  
+      color: white;  
+    }  
+    .btn-white {  
+      background-color: white;  
+      border: 1px solid #ccc;  
+      padding: 6px 14px;  
+      font-weight: 600;  
+      border-radius: 6px;  
+      color: #333;  
+      font-size: 13px;  
+      margin-right: 6px;  
+      display: inline-flex;  
+      align-items: center;  
+      gap: 5px;  
+      cursor: default; /* car pas fonctionnel */  
+      user-select: none;  
+    }  
+    .btn-white:hover {  
+      background-color: #f0f0f0;  
+    }  
+    /* Center buttons group */
+    .btn-group {  
+      margin-top: 10px;  
+    }  
+    /* lien utilisateur */
+    .list-group-item h3 a {  
+      color: #222;  
+      text-decoration: none;  
+      font-weight: 600;  
+    }  
+    .list-group-item h3 a:hover {  
+      color: #f3d03e;  
+    }  
+    footer {  
+      background-color: #000;  
+      color: white;  
+      text-align: center;  
+      padding: 15px 10px;  
+      margin-top: 10px;  
+    }  
+  </style>  
+</head>  
+<body>  
+  <header>  
+    <div class="logo">G SHARE</div>  
+    
+    <div class="menu">  
+      <a href="#"><i class="fas fa-home"></i> Accueil</a>  
+      <a href="#"><i class="fas fa-folder"></i> Mes fichiers</a>  
+      <a href="{% url 'profile' utilisateur.username %}"><i class="fas fa-user"></i> Mon Profil</a>  
+      <a href="#"><i class="fas fa-question-circle"></i> Aide</a>  
+      <a href="#"><i class="fas fa-cog"></i> Paramètres</a>  
+    </div>  
+    </div>
+  </header>  
+  
+  <div class="container">  
+    <div class="card">  
+      <h1 class="text-center mb-3">Fichiers Partagés</h1>  
+      
+  
+      <div class="text-center mb-3">  
+        <a href="{% url 'create' %}" class="btn btn-success"><i
+ class="fas fa-plus"></i> Ajouter un fichier</a>  
+      </div>  
+  
+      <ul class="list-group">  
+        {% for f in fichier %}  
+        <li class="list-group-item">  
+          {% with f.fichier.name|lower as filename %}  
+          {% if ".pdf" in filename %}  
+          <i class="fas fa-file-pdf"></i>  
+          {% elif ".doc" in filename or ".docx" in filename %}  
+          <i class="fas fa-file-word"></i>  
+          {% elif ".xls" in filename or ".xlsx" in filename %}  
+          <i class="fas fa-file-excel"></i>  
+          {% elif ".ppt" in filename or ".pptx" in filename %}  
+          <i class="fas fa-file-powerpoint"></i>  
+          {% elif ".jpg" in filename or ".jpeg" in filename or ".png" in filename %}  
+          <i class="fas fa-file-image"></i>  
+          {% elif ".zip" in filename or ".rar" in filename %}  
+          <i class="fas fa-file-archive"></i>  
+          {% elif ".mp4" in filename or ".mkv" in filename %}  
+          <i class="fas fa-file-video"></i>  
+          {% elif ".mp3" in filename %}  
+          <i class="fas fa-file-audio"></i>  
+          {% else %}  
+          <i class="fas fa-file"></i>  
+          {% endif %}  
+          {% endwith %}  
+  
+          <h5>{{ f.titre }}</h5>  
+          <p>{{ f.description }}</p>  
+  
+          <h3>Publié par <a href="{% url 'profile' f.utilisateur.username %}">{{ f.utilisateur.username }}</a></h3>  
+  
+          <div class="btn-group">  
+          
+              
+            {% if f.utilisateur == request.user %} 
+              <a class="btn btn-primary btn-sm" href="{{ f.fichier.url }}"download><i class="fas fa-download"></i> Télécharger</a>   
+            <a class="btn btn-white btn-sm" href="#"><i class="fas fa-edit"></i> Modifier</a>
+            <a class="btn btn-danger btn-sm" href="{% url 'delete' f.id %}">
+              <i class="fas fa-trash-alt"></i> Supprimer</a>  
+            {% endif %}  
+          </div>  
+        </li>  
+        {% empty %}  
+        <li class="list-group-item text-center">Aucun fichier disponible.</li>  
+        {% endfor %}  
+      </ul>  
+  
+      <form action="{% url 'logout' %}" method="post" class="mt-3
+ text-center">  
+        {% csrf_token %}  
+        <button type="submit" class="btn btn-danger">  
+          <i class="fas fa-sign-out-alt"></i> Se déconnecter  
+        </button>  
+      </form>  
+    </div>  
+  </div>  
+</body>  
+</html>

@@ -1,0 +1,1361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<document>
+ <v key="Physics Lesson Kits" type="string" >1.1</v>
+ <v key="Wiki" type="string" >1.2</v>
+ <v key="core" type="string" >1.2507</v>
+ <v key="editor" type="string" >1.455</v>
+ <v key="electronics" type="string" >1.741</v>
+ <v key="flowcharts" type="string" >1.766</v>
+ <v key="motion" type="string" >1.677</v>
+ <v key="optics" type="string" >1.162</v>
+ <v key="physics_kits" type="string" >1.1</v>
+ <v key="presentation" type="string" >1.570</v>
+ <v key="title" type="string" >Basic circuits.cxp</v>
+ <v key="version" type="int" >1</v>
+ <v key="waves" type="string" >1.306</v>
+ <v key="wiki" type="string" >1.2</v>
+ <commands/>
+ <definitions/>
+ <model>
+  <p key="paused" type="bool" >false</p>
+  <p key="time" type="double" >
+   <display decimal-places="-1" unit="second" never-autorange="false" modify-value-on-unit-change="true" >
+    <v type="string-array" >
+     <v type="string" >microsecond</v>
+     <v type="string" >millisecond</v>
+     <v type="string" >second</v>
+     <v type="string" >minute</v>
+     <v type="string" >hour</v>
+    </v>
+   </display>
+   <v>1.505000000000e+01</v>
+  </p>
+  <p key="time-step" type="double" >
+   <validator label="double-validator" >
+    <v type="value-map" >
+     <v key="max" type="double" >1.000000000000e+00</v>
+     <v key="min" type="double" >1.000000000000e-30</v>
+    </v>
+   </validator>
+   <display decimal-places="-1" unit="millisecond" never-autorange="true" modify-value-on-unit-change="false" >
+    <v type="string-array" >
+     <v type="string" >microsecond</v>
+     <v type="string" >millisecond</v>
+     <v type="string" >second</v>
+     <v type="string" >minute</v>
+     <v type="string" >hour</v>
+    </v>
+   </display>
+   <v>5.000000000000e-02</v>
+  </p>
+  <p key="time-step-multiplier" type="double" >
+   <validator label="double-validator" >
+    <v type="value-map" >
+     <v key="max" type="double" >1.000000000000e+01</v>
+     <v key="min" type="double" >1.000000000000e-01</v>
+    </v>
+   </validator>
+   <v>1.000000000000e+00</v>
+  </p>
+  <p key="max-time-step" type="double" >
+   <validator label="double-validator" >
+    <v type="value-map" >
+     <v key="max" type="double" >1.000000000000e+00</v>
+     <v key="min" type="double" >1.000000000000e-05</v>
+    </v>
+   </validator>
+   <display decimal-places="-1" unit="millisecond" never-autorange="true" modify-value-on-unit-change="false" >
+    <v type="string-array" >
+     <v type="string" >microsecond</v>
+     <v type="string" >millisecond</v>
+     <v type="string" >second</v>
+     <v type="string" >minute</v>
+     <v type="string" >hour</v>
+    </v>
+   </display>
+   <v>5.000000000000e-02</v>
+  </p>
+  <p key="selected-scene" type="int" >1</p>
+  <scene class="core/default-scene" id="Scene 1" >
+   <p key="width" >
+    <validator label="int-validator" >
+     <v type="value-map" >
+      <v key="max" type="int" >10000</v>
+      <v key="min" type="int" >770</v>
+     </v>
+    </validator>
+    <v>770</v>
+   </p>
+   <p key="height" >
+    <validator label="int-validator" >
+     <v type="value-map" >
+      <v key="max" type="int" >10000</v>
+      <v key="min" type="int" >578</v>
+     </v>
+    </validator>
+    <v>578</v>
+   </p>
+   <p key="background-image" >
+    <validator label="resource-validator" >
+     <v type="value-array" >
+      <v type="value-map" >
+       <v key="label" type="string" >None</v>
+       <v key="rez" type="resource" />
+      </v>
+      <v type="value-map" >
+       <v key="label" type="string" >House (Appliances)</v>
+       <v key="rez" type="resource" >product/backgrounds/house_for_appliances</v>
+      </v>
+      <v type="value-map" >
+       <v key="label" type="string" >House (Inside)</v>
+       <v key="rez" type="resource" >product/backgrounds/house_inside</v>
+      </v>
+      <v type="value-map" >
+       <v key="label" type="string" >House (Outside)</v>
+       <v key="rez" type="resource" >product/backgrounds/house_outside</v>
+      </v>
+      <v type="value-map" >
+       <v key="label" type="string" >Kit (horizontal)</v>
+       <v key="rez" type="resource" >product/backgrounds/kit_horizontal</v>
+      </v>
+      <v type="value-map" >
+       <v key="label" type="string" >Kit (vertical)</v>
+       <v key="rez" type="resource" >product/backgrounds/kit_vertical</v>
+      </v>
+     </v>
+    </validator>
+    <v>product/backgrounds/kit_horizontal</v>
+   </p>
+   <p key="id" type="string" >
+    <validator label="string-validator" >
+     <v type="string" >^\S(.{0,28})(?=\S?$)</v>
+    </validator>
+   </p>
+   <part class="presentation/instructions" id="Text1" >
+    <p key="pos" >(3.600000000000e+02,5.200000000000e+02)</p>
+    <p key="size" >(6.110041215789e+02,1.267616074555e+02)</p>
+    <p key="lock-pos" >true</p>
+    <p key="lock-size" >true</p>
+    <p key="show-toolbar" >false</p>
+    <p flags="readonly" key="background-color" />
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="readonly" key="border-color" />
+    <p flags="readonly" key="border-width" />
+    <p flags="readonly" key="border-style" >None</p>
+    <p flags="user-hidden,readonly" key="bold" />
+    <p flags="user-hidden,readonly" key="italic" />
+    <p flags="readonly" key="underline" />
+    <p key="transparent" >true</p>
+    <p flags="user-hidden,readonly" key="show-character-map" />
+    <p key="text" ><![CDATA[<p>In this kit you will compare pictures of simple electronic components with their circuit symbols.</p>]]></p>
+    <p key="unformatted-text" >In this kit you will compare pictures of simple electronic components with their circuit symbols.</p>
+    <p key="readonly" >true</p>
+    <p key="current-page" >
+     <validator label="int-validator" >
+      <v type="value-map" >
+       <v key="max" type="int" >6</v>
+       <v key="min" type="int" >1</v>
+      </v>
+     </validator>
+    </p>
+    <p key="page-content" >
+     <v type="string" ><![CDATA[<p>In this kit you will compare pictures of simple electronic components with their circuit symbols.</p>]]></v>
+     <v type="string" ><![CDATA[<p>The <b>left part tray</b> contains pictures of the components and the <b>right part tray</b> shows the circuit symbols.</p>]]></v>
+     <v type="string" ><![CDATA[<p>To create a circuit drag on a <b>battery</b> and <b>lamp</b>.</p>]]></v>
+     <v type="string" ><![CDATA[<p>Connect the battery to the lamp by clicking on the <b>pad</b> on the battery and then the <b>pad</b> on the lamp.</p>]]></v>
+     <v type="string" ><![CDATA[<p>Complete the circuit by connecting the other two <b>pads</b>.</p>]]></v>
+     <v type="string" ><![CDATA[<p>Try linking <b>other components</b> to find out what they do.</p>]]></v>
+    </p>
+    <p key="highlight-content" >
+     <v type="string" ></v>
+     <v type="string" ><![CDATA[<html><head><meta name="qrichtext" content="1" /></head><body>
+<p>PartTray1</p>
+<p>PartTray2</p>
+</body></html>
+]]></v>
+     <v type="string" ><![CDATA[<html><head><meta name="qrichtext" content="1" /></head><body>
+<p>PWR2</p>
+<p>LA2</p>
+</body></html>
+]]></v>
+     <v type="string" ><![CDATA[<html><head><meta name="qrichtext" content="1" /></head><body>
+<p>PWR2 -maximised -control pad</p>
+<p>LA2 -maximised -control pad</p>
+</body></html>
+]]></v>
+     <v type="string" ><![CDATA[<html><head><meta name="qrichtext" content="1" /></head><body>
+<p>PWR2 -maximised -control pad2</p>
+<p>LA2 -maximised -control pad2</p>
+</body></html>
+]]></v>
+     <v type="string" ><![CDATA[<html><head><meta name="qrichtext" content="1" /></head><body>
+<p>PartTray1</p>
+<p>PartTray2</p>
+<p>PartTray3</p>
+</body></html>
+]]></v>
+    </p>
+    <p key="previous-page-button-image" >
+     <data type="pixmap" label="back.png" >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</data>
+    </p>
+    <p key="next-page-button-image" >
+     <data type="pixmap" label="next.png" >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</data>
+    </p>
+    <p key="page-count-visible" >false</p>
+    <p key="content-id" >Basic Circuits</p>
+    <p flags="user-hidden" key="injected" type="string" >2006-05-23T14:13:40.892+01:00</p>
+    <action class="presentation/action/text/toggle-readonly" id="tmp417" >
+     <p key="group" >Instruction Actions</p>
+     <p key="name" >Enable editing</p>
+    </action>
+    <action class="presentation/action/instructions/insert-page" id="tmp418" />
+    <action class="presentation/action/instructions/remove-current-page" id="tmp419" />
+    <action class="presentation/action/instructions/next-page" id="tmp420" />
+    <action class="presentation/action/instructions/previous-page" id="tmp421" >
+     <p key="enabled" >false</p>
+    </action>
+    <action class="presentation/action/instructions/refresh-content" id="tmp422" >
+     <p key="user-hidden" >true</p>
+    </action>
+   </part>
+   <part class="presentation/reload" id="Reload1" >
+    <p key="pos" >(7.410000000000e+02,5.490000000000e+02)</p>
+    <p key="lock-pos" >true</p>
+    <p key="show-toolbar" >false</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="mutable-proxy" key="value" >../../part[@id='Reload1']/p[@key='local-value']</p>
+    <p key="local-value" />
+    <p key="up-image" >physics_kits/images/refresh</p>
+    <p key="hover-image" >physics_kits/images/refresh</p>
+    <p key="down-image" >physics_kits/images/refreshDown</p>
+   </part>
+   <part class="presentation/pause" id="Pause1" >
+    <p key="pos" >(7.430000000000e+02,4.910000000000e+02)</p>
+    <p key="lock-pos" >true</p>
+    <p key="show-toolbar" >false</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="mutable-proxy" key="value" >../../../../model/p[@key='paused']</p>
+    <p key="up-image" >physics_kits/images/pause</p>
+    <p key="hover-image" >physics_kits/images/pause</p>
+    <p key="down-image" >physics_kits/images/pauseInactive</p>
+   </part>
+   <part class="presentation/text" id="Text2" >
+    <p key="pos" >(3.920000000000e+02,1.600000000000e+01)</p>
+    <p key="size" >(1.597443587380e+02,5.138200559445e+01)</p>
+    <p key="lock-pos" >true</p>
+    <p key="lock-size" >true</p>
+    <p key="show-toolbar" >false</p>
+    <p flags="readonly" key="background-color" />
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="readonly" key="border-color" />
+    <p flags="readonly" key="border-width" />
+    <p key="border-style" >None</p>
+    <p flags="user-hidden,readonly" key="bold" />
+    <p flags="user-hidden,readonly" key="italic" />
+    <p flags="readonly" key="underline" />
+    <p key="font-size" >14</p>
+    <p key="font-name" >Verdana</p>
+    <p key="transparent" >true</p>
+    <p flags="user-hidden,readonly" key="show-character-map" />
+    <p key="text" ><![CDATA[<html><head><meta name="qrichtext" content="1" /></head><body>
+<p>Basic circuits</p>
+</body></html>
+]]></p>
+    <p key="unformatted-text" >Basic circuits</p>
+    <p key="readonly" >true</p>
+    <action class="presentation/action/text/toggle-readonly" id="tmp426" >
+     <p key="name" >Enable editing</p>
+    </action>
+   </part>
+   <part class="motion/origin" id="Origin1" >
+    <p key="pos" >
+     <validator label="point-validator" >
+      <v type="value-map" >
+       <v key="max" type="point" >(7.700000000000e+02,5.780000000000e+02)</v>
+       <v key="min" type="point" >(0.000000000000e+00,0.000000000000e+00)</v>
+      </v>
+     </validator>
+     <v>(3.850000000000e+02,2.890000000000e+02)</v>
+    </p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+   </part>
+   <part class="presentation/parttray/2d" id="PartTray1" >
+    <p key="pos" >(8.800000000000e+01,1.680000000000e+02)</p>
+    <p key="depth" >-1</p>
+    <p key="lock-all" >true</p>
+    <p key="show-toolbar" >false</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p key="m" >
+     <validator label="int-validator" >
+      <v type="value-map" >
+       <v key="max" type="int" >2147483647</v>
+       <v key="min" type="int" >8</v>
+      </v>
+     </validator>
+     <v>8</v>
+    </p>
+    <p key="n" >1</p>
+    <p key="elements" >
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='PWR2']</v>
+      <v key="i" type="int" >0</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='R3']</v>
+      <v key="i" type="int" >1</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='S2']</v>
+      <v key="i" type="int" >2</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='VR2']</v>
+      <v key="i" type="int" >3</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='F2']</v>
+      <v key="i" type="int" >4</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='BZ2']</v>
+      <v key="i" type="int" >5</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='LA2']</v>
+      <v key="i" type="int" >6</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='LED2']</v>
+      <v key="i" type="int" >7</v>
+      <v key="j" type="int" >0</v>
+     </v>
+    </p>
+   </part>
+   <part class="presentation/parttray/2d" id="PartTray2" >
+    <p key="pos" >(3.200000000000e+01,1.680000000000e+02)</p>
+    <p key="depth" >-1</p>
+    <p key="lock-all" >true</p>
+    <p key="show-toolbar" >false</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p key="m" >
+     <validator label="int-validator" >
+      <v type="value-map" >
+       <v key="max" type="int" >2147483647</v>
+       <v key="min" type="int" >8</v>
+      </v>
+     </validator>
+     <v>8</v>
+    </p>
+    <p key="n" >1</p>
+    <p key="elements" >
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='PWR1']</v>
+      <v key="i" type="int" >0</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='R1']</v>
+      <v key="i" type="int" >1</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='S1']</v>
+      <v key="i" type="int" >2</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='VR1']</v>
+      <v key="i" type="int" >3</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='F1']</v>
+      <v key="i" type="int" >4</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='BZ1']</v>
+      <v key="i" type="int" >5</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='LA1']</v>
+      <v key="i" type="int" >6</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='LED1']</v>
+      <v key="i" type="int" >7</v>
+      <v key="j" type="int" >0</v>
+     </v>
+    </p>
+   </part>
+   <part class="presentation/parttray/2d" id="PartTray3" >
+    <p key="pos" >(6.640000000000e+02,1.200000000000e+02)</p>
+    <p key="depth" >-1</p>
+    <p key="lock-all" >true</p>
+    <p key="show-toolbar" >false</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p key="m" >
+     <validator label="int-validator" >
+      <v type="value-map" >
+       <v key="max" type="int" >2147483647</v>
+       <v key="min" type="int" >5</v>
+      </v>
+     </validator>
+     <v>5</v>
+    </p>
+    <p key="n" >1</p>
+    <p key="elements" >
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='LDR1']</v>
+      <v key="i" type="int" >0</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='Ammeter1']</v>
+      <v key="i" type="int" >1</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='Voltmeter1']</v>
+      <v key="i" type="int" >2</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='D1']</v>
+      <v key="i" type="int" >3</v>
+      <v key="j" type="int" >0</v>
+     </v>
+     <v type="value-map" >
+      <v key="element" type="element" >../../../../part[@id='R2']</v>
+      <v key="i" type="int" >4</v>
+      <v key="j" type="int" >0</v>
+     </v>
+    </p>
+   </part>
+   <part class="electronics/pictorial-battery" id="PWR1" >
+    <p key="pos" >(3.300000000000e+01,5.000000000000e+01)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p key="export-library" >Power supplies</p>
+    <p key="export-name" >Battery</p>
+    <p key="two-terminal-current" />
+    <p key="two-terminal-power" />
+    <p key="voltage" />
+    <pad class="electronics/terminal" pid="3683" role="positive,terminal" id="electronics_terminal1" >
+     <p key="pos" >(0.000000000000e+00,-8.800000000000e+01)</p>
+     <p key="orientation" >-1.570796326795e+00</p>
+     <p key="pad-length" >2.600000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="v" >1.500000000000e+00</p>
+     <p key="start" >(0.000000000000e+00,-6.200000000000e+01)</p>
+     <p key="in-front-of-part" >true</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3684" role="negative,terminal" id="electronics_terminal2" >
+     <p key="pos" >(0.000000000000e+00,8.000000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="pad-length" >2.300000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,5.700000000000e+01)</p>
+     <p key="in-front-of-part" >true</p>
+    </pad>
+   </part>
+   <part class="electronics/pictorial-fuse" id="F1" >
+    <p key="pos" >(3.300000000000e+01,1.860000000000e+02)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p key="export-library" >Input components</p>
+    <p key="export-name" >Fuse</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <pad class="electronics/terminal" pid="3685" role="t1,terminal" id="electronics_terminal3" >
+     <p key="pos" >(-4.800000000000e+01,0.000000000000e+00)</p>
+     <p key="orientation" >3.141592653590e+00</p>
+     <p key="pad-length" >2.200000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(-2.600000000000e+01,0.000000000000e+00)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3686" role="t2,terminal" id="electronics_terminal4" >
+     <p key="pos" >(4.800000000000e+01,0.000000000000e+00)</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(2.800000000000e+01,0.000000000000e+00)</p>
+    </pad>
+   </part>
+   <part class="electronics/pictorial-spst" id="S1" >
+    <p key="pos" >(3.300000000000e+01,1.180000000000e+02)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p key="export-library" >Switches</p>
+    <p key="export-name" >SPST Switch (Leads)</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <p key="state" />
+    <control class="electronics/control/toggle-switch" role="switch" id="electronics_control_toggle-switch1" >
+     <p key="pos" >(0.000000000000e+00,-3.600000000000e+01)</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="on-img" >electronics/toggle_on_pict</p>
+     <p key="off-img" >electronics/toggle_off_pict</p>
+     <p key="placement" >none</p>
+    </control>
+    <pad class="electronics/terminal" pid="3687" role="t1,terminal" id="electronics_terminal5" >
+     <p key="pos" >(-3.200000000000e+01,4.000000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="pad-length" >2.500000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(-3.200000000000e+01,1.500000000000e+01)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3688" role="t2,terminal" id="electronics_terminal6" >
+     <p key="pos" >(0.000000000000e+00,4.000000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="pad-length" >2.500000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,1.500000000000e+01)</p>
+    </pad>
+   </part>
+   <part class="electronics/pictorial-vresistor" id="VR1" >
+    <p key="pos" >(3.300000000000e+01,1.520000000000e+02)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p key="export-library" >Input components</p>
+    <p key="export-name" >Variable Resistor (preset)</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <pad class="electronics/terminal" pid="3689" role="t1,terminal" id="electronics_terminal7" >
+     <p key="pos" >(-1.120000000000e+02,8.000000000000e+00)</p>
+     <p key="orientation" >3.141592653590e+00</p>
+     <p key="pad-length" >2.700000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(-8.500000000000e+01,8.000000000000e+00)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3690" role="t2,terminal" id="electronics_terminal8" >
+     <p key="pos" >(1.040000000000e+02,8.000000000000e+00)</p>
+     <p key="pad-length" >3.000000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(7.400000000000e+01,8.000000000000e+00)</p>
+    </pad>
+   </part>
+   <part class="electronics/pictorial-resistor" id="R1" >
+    <p key="pos" >(3.300000000000e+01,8.400000000000e+01)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p key="export-library" >Passive components</p>
+    <p key="export-name" >Resistor</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <pad class="electronics/terminal" pid="3691" role="t1,terminal" id="electronics_terminal9" >
+     <p key="pos" >(-4.800000000000e+01,0.000000000000e+00)</p>
+     <p key="orientation" >3.141592653590e+00</p>
+     <p key="pad-length" >2.200000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(-2.600000000000e+01,0.000000000000e+00)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3692" role="t2,terminal" id="electronics_terminal10" >
+     <p key="pos" >(4.800000000000e+01,0.000000000000e+00)</p>
+     <p key="pad-length" >2.200000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(2.600000000000e+01,0.000000000000e+00)</p>
+    </pad>
+   </part>
+   <part class="electronics/pictorial-buzzer" id="BZ1" >
+    <p key="pos" >(3.300000000000e+01,2.200000000000e+02)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p key="export-library" >Sound outputs</p>
+    <p key="export-name" >Buzzer (Leads)</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <pad class="electronics/terminal" pid="3693" role="t1,terminal" id="electronics_terminal11" >
+     <p key="pos" >(0.000000000000e+00,-7.200000000000e+01)</p>
+     <p key="orientation" >-1.570796326795e+00</p>
+     <p key="pad-length" >2.900000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,-4.300000000000e+01)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3694" role="t2,terminal" id="electronics_terminal12" >
+     <p key="pos" >(0.000000000000e+00,6.400000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="pad-length" >2.500000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,3.900000000000e+01)</p>
+    </pad>
+   </part>
+   <part class="electronics/pictorial-filament-lamp" id="LA1" >
+    <p key="pos" >(3.300000000000e+01,2.540000000000e+02)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p key="export-library" >Light outputs</p>
+    <p key="export-name" >Lamp</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <pad class="electronics/terminal" pid="3695" role="t1,terminal" id="electronics_terminal15" >
+     <p key="pos" >(-7.200000000000e+01,3.200000000000e+01)</p>
+     <p key="orientation" >3.141592653590e+00</p>
+     <p key="pad-length" >2.500000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(-4.700000000000e+01,3.200000000000e+01)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3696" role="t2,terminal" id="electronics_terminal16" >
+     <p key="pos" >(6.400000000000e+01,3.200000000000e+01)</p>
+     <p key="pad-length" >2.200000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(4.200000000000e+01,3.200000000000e+01)</p>
+    </pad>
+   </part>
+   <part class="electronics/pictorial-red-led" id="LED1" >
+    <p key="pos" >(3.300000000000e+01,2.880000000000e+02)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p key="export-library" >Light outputs</p>
+    <p key="export-name" >LED (red 5mm)</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <pad class="electronics/terminal" pid="3697" role="anode,terminal" id="electronics_terminal17" >
+     <p key="pos" >(-8.000000000000e+00,4.800000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="pad-length" >2.800000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(-8.000000000000e+00,2.000000000000e+01)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3698" role="cathode,terminal" id="electronics_terminal18" >
+     <p key="pos" >(8.000000000000e+00,4.800000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="pad-length" >2.800000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(8.000000000000e+00,2.000000000000e+01)</p>
+    </pad>
+   </part>
+   <part class="electronics/battery" id="PWR2" >
+    <p key="pos" >(8.900000000000e+01,5.000000000000e+01)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="user-hidden" key="minimised-show-label" type="bool" >true</p>
+    <p key="export-library" >Power supplies</p>
+    <p key="export-name" >Battery</p>
+    <p key="two-terminal-current" />
+    <p key="two-terminal-power" />
+    <p key="voltage" />
+    <pad class="electronics/terminal" pid="3699" role="positive,terminal" id="electronics_terminal19" >
+     <p key="pos" >(0.000000000000e+00,-3.200000000000e+01)</p>
+     <p key="orientation" >-1.570796326795e+00</p>
+     <p key="pad-length" >2.600000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="v" >9.000000000000e+00</p>
+     <p key="start" >(0.000000000000e+00,-6.000000000000e+00)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3700" role="negative,terminal" id="electronics_terminal20" >
+     <p key="pos" >(0.000000000000e+00,3.200000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,1.200000000000e+01)</p>
+    </pad>
+   </part>
+   <part class="electronics/spst" id="S2" >
+    <p key="pos" >(8.900000000000e+01,1.180000000000e+02)</p>
+    <p key="orientation" />
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="user-hidden" key="meta-label" type="string" >Switch</p>
+    <p flags="user-hidden" key="minimised-show-label" type="bool" >true</p>
+    <p key="export-library" >Switches</p>
+    <p key="export-name" >SPST Switch (Leads)</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <p key="state" />
+    <control class="electronics/control/toggle-switch" role="switch" id="electronics_control_toggle-switch2" >
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="pos-magnitude" >1.300000000000e+01</p>
+    </control>
+    <pad class="electronics/terminal" pid="3701" role="t1,terminal" id="electronics_terminal14" >
+     <p key="pos" >(-3.200000000000e+01,0.000000000000e+00)</p>
+     <p key="orientation" >3.141592653590e+00</p>
+     <p key="pad-length" >2.200000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(-1.000000000000e+01,0.000000000000e+00)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3702" role="t2,terminal" id="electronics_terminal13" >
+     <p key="pos" >(3.200000000000e+01,0.000000000000e+00)</p>
+     <p key="pad-length" >2.100000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(1.100000000000e+01,0.000000000000e+00)</p>
+    </pad>
+   </part>
+   <part class="electronics/thermistor" id="R2" >
+    <p key="pos" >(6.650000000000e+02,1.890000000000e+02)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="user-hidden" key="minimised-show-label" type="bool" >true</p>
+    <p key="export-library" >Input components</p>
+    <p key="export-name" >Thermistor (20k)</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <p key="temperature" >2.725000000000e+02</p>
+    <control class="electronics/control/thermistor" role="thermistor" id="electronics_control_thermistor1" >
+     <p key="pos" >(-5.300000000000e+01,-5.000000000000e+00)</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+    </control>
+    <pad class="electronics/terminal" pid="3703" role="t1,terminal" id="electronics_terminal21" >
+     <p key="pos" >(8.000000000000e+00,-3.200000000000e+01)</p>
+     <p key="orientation" >-1.570796326795e+00</p>
+     <p key="pad-length" >2.300000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(8.000000000000e+00,-9.000000000000e+00)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3704" role="t2,terminal" id="electronics_terminal22" >
+     <p key="pos" >(8.000000000000e+00,3.200000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="pad-length" >2.800000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(8.000000000000e+00,4.000000000000e+00)</p>
+    </pad>
+   </part>
+   <part class="electronics/fuse" id="F2" >
+    <p key="pos" >(8.900000000000e+01,1.860000000000e+02)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="user-hidden" key="minimised-show-label" type="bool" >true</p>
+    <p key="export-library" >Input components</p>
+    <p key="export-name" >Fuse</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <pad class="electronics/terminal" pid="3705" role="t1,terminal" id="electronics_terminal23" >
+     <p key="pos" >(-3.200000000000e+01,0.000000000000e+00)</p>
+     <p key="orientation" >3.141592653590e+00</p>
+     <p key="pad-length" >2.100000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(-1.100000000000e+01,0.000000000000e+00)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3706" role="t2,terminal" id="electronics_terminal24" >
+     <p key="pos" >(3.200000000000e+01,0.000000000000e+00)</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(1.200000000000e+01,0.000000000000e+00)</p>
+    </pad>
+   </part>
+   <part class="electronics/vresistor" id="VR2" >
+    <p key="pos" >(8.900000000000e+01,1.520000000000e+02)</p>
+    <p key="orientation" />
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="user-hidden" key="minimised-show-label" type="bool" >true</p>
+    <p key="export-library" >Input components</p>
+    <p key="export-name" >Variable Resistor (preset)</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <p key="resistance-frac" />
+    <control class="electronics/control/slider" role="slider" id="electronics_control_slider1" >
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="pos-magnitude" >2.200000000000e+01</p>
+     <p key="placement" >east-and-south</p>
+    </control>
+    <pad class="electronics/terminal" pid="3707" role="t1,terminal" id="electronics_terminal25" >
+     <p key="pos" >(0.000000000000e+00,-3.200000000000e+01)</p>
+     <p key="orientation" >-1.570796326795e+00</p>
+     <p key="pad-length" >2.200000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,-1.000000000000e+01)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3708" role="t2,terminal" id="electronics_terminal26" >
+     <p key="pos" >(0.000000000000e+00,3.200000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="pad-length" >2.400000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,8.000000000000e+00)</p>
+    </pad>
+   </part>
+   <part class="electronics/resistor" id="R3" >
+    <p key="pos" >(8.900000000000e+01,8.400000000000e+01)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="user-hidden" key="minimised-show-label" type="bool" >true</p>
+    <p key="export-library" >Passive components</p>
+    <p key="export-name" >Resistor</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <pad class="electronics/terminal" pid="3709" role="t1,terminal" id="electronics_terminal27" >
+     <p key="pos" >(0.000000000000e+00,-3.200000000000e+01)</p>
+     <p key="orientation" >-1.570796326795e+00</p>
+     <p key="pad-length" >2.200000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,-1.000000000000e+01)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3710" role="t2,terminal" id="electronics_terminal28" >
+     <p key="pos" >(0.000000000000e+00,3.200000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="pad-length" >2.200000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,1.000000000000e+01)</p>
+    </pad>
+   </part>
+   <part class="electronics/diode" id="D1" >
+    <p key="pos" >(6.650000000000e+02,1.550000000000e+02)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="user-hidden" key="minimised-show-label" type="bool" >true</p>
+    <p key="export-library" >Discrete semiconductors</p>
+    <p key="export-name" >1N4001 Diode</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <pad class="electronics/terminal" pid="3711" role="anode,terminal" id="electronics_terminal29" >
+     <p key="pos" >(0.000000000000e+00,-3.200000000000e+01)</p>
+     <p key="orientation" >-1.570796326795e+00</p>
+     <p key="pad-length" >3.000000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,-2.000000000000e+00)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3712" role="cathode,terminal" id="electronics_terminal30" >
+     <p key="pos" >(0.000000000000e+00,3.200000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="pad-length" >3.000000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,2.000000000000e+00)</p>
+    </pad>
+   </part>
+   <part class="electronics/buzzer" id="BZ2" >
+    <p key="pos" >(8.900000000000e+01,2.200000000000e+02)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="user-hidden" key="minimised-show-label" type="bool" >true</p>
+    <p key="export-library" >Sound outputs</p>
+    <p key="export-name" >Buzzer (Leads)</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <pad class="electronics/terminal" pid="3713" role="t1,terminal" id="electronics_terminal31" >
+     <p key="pos" >(-3.200000000000e+01,-8.000000000000e+00)</p>
+     <p key="orientation" >3.141592653590e+00</p>
+     <p key="pad-length" >2.600000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(-6.000000000000e+00,-8.000000000000e+00)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3714" role="t2,terminal" id="electronics_terminal32" >
+     <p key="pos" >(-3.200000000000e+01,8.000000000000e+00)</p>
+     <p key="orientation" >3.141592653590e+00</p>
+     <p key="pad-length" >2.600000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(-6.000000000000e+00,8.000000000000e+00)</p>
+    </pad>
+   </part>
+   <part class="electronics/signal-lamp" id="LA2" >
+    <p key="pos" >(8.900000000000e+01,2.540000000000e+02)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p key="meta-label" >Lamp</p>
+    <p flags="user-hidden" key="minimised-show-label" type="bool" >true</p>
+    <p key="export-library" >Light outputs</p>
+    <p key="export-name" >Lamp</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <pad class="electronics/terminal" pid="3715" role="t1,terminal" id="electronics_terminal33" >
+     <p key="pos" >(0.000000000000e+00,-3.200000000000e+01)</p>
+     <p key="orientation" >-1.570796326795e+00</p>
+     <p key="pad-length" >2.500000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,-7.000000000000e+00)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3716" role="t2,terminal" id="electronics_terminal34" >
+     <p key="pos" >(0.000000000000e+00,3.200000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="pad-length" >2.400000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,8.000000000000e+00)</p>
+    </pad>
+   </part>
+   <part class="electronics/red-led" id="LED2" >
+    <p key="pos" >(8.900000000000e+01,2.880000000000e+02)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="user-hidden" key="meta-label" type="string" >LED</p>
+    <p flags="user-hidden" key="minimised-show-label" type="bool" >true</p>
+    <p key="export-library" >Light outputs</p>
+    <p key="export-name" >LED (red 5mm)</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <pad class="electronics/terminal" pid="3717" role="anode,terminal" id="electronics_terminal35" >
+     <p key="pos" >(-8.000000000000e+00,-3.200000000000e+01)</p>
+     <p key="orientation" >-1.570796326795e+00</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(-8.000000000000e+00,-1.200000000000e+01)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3718" role="cathode,terminal" id="electronics_terminal36" >
+     <p key="pos" >(-8.000000000000e+00,3.200000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(-8.000000000000e+00,1.200000000000e+01)</p>
+    </pad>
+   </part>
+   <part class="electronics/ammeter" id="Ammeter1" >
+    <p key="pos" >(6.650000000000e+02,8.700000000000e+01)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="user-hidden" key="minimised-show-label" type="bool" >true</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <pad class="electronics/terminal" pid="3719" role="t1,terminal" id="electronics_terminal37" >
+     <p key="pos" >(0.000000000000e+00,-3.200000000000e+01)</p>
+     <p key="orientation" >-1.570796326795e+00</p>
+     <p key="pad-length" >2.200000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,-1.000000000000e+01)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3720" role="t2,terminal" id="electronics_terminal38" >
+     <p key="pos" >(0.000000000000e+00,3.200000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="pad-length" >2.100000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,1.100000000000e+01)</p>
+    </pad>
+   </part>
+   <part class="electronics/voltmeter" id="Voltmeter1" >
+    <p key="pos" >(6.650000000000e+02,1.210000000000e+02)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="user-hidden" key="minimised-show-label" type="bool" >true</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <pad class="electronics/terminal" pid="3721" role="t1,terminal" id="electronics_terminal39" >
+     <p key="pos" >(0.000000000000e+00,-3.200000000000e+01)</p>
+     <p key="orientation" >-1.570796326795e+00</p>
+     <p key="pad-length" >2.200000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,-1.000000000000e+01)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3722" role="t2,terminal" id="electronics_terminal40" >
+     <p key="pos" >(0.000000000000e+00,3.200000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="pad-length" >2.100000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,1.100000000000e+01)</p>
+    </pad>
+   </part>
+   <part class="electronics/ldr-with-lamp" id="LDR1" >
+    <p key="pos" >(6.650000000000e+02,5.300000000000e+01)</p>
+    <p key="minimised" >true</p>
+    <p key="id" type="string" >
+     <validator label="string-validator" >
+      <v type="string" >[a-zA-Z0-9_\- /]+</v>
+     </validator>
+    </p>
+    <p flags="user-hidden" key="meta-label" type="string" >LDR</p>
+    <p flags="user-hidden" key="minimised-show-label" type="bool" >true</p>
+    <p key="export-library" >Input components</p>
+    <p key="export-name" >LDR (miniature)</p>
+    <p key="two-terminal-path-dependent-current" />
+    <p key="two-terminal-voltage" />
+    <p key="two-terminal-power" />
+    <p key="level" />
+    <p key="resistance" >
+     <display decimal-places="-1" unit="megaohm" never-autorange="false" modify-value-on-unit-change="true" >
+      <v type="string-array" >
+       <v type="string" >picoohm</v>
+       <v type="string" >nanoohm</v>
+       <v type="string" >microohm</v>
+       <v type="string" >milliohm</v>
+       <v type="string" >ohm</v>
+       <v type="string" >kiloohm</v>
+       <v type="string" >megaohm</v>
+      </v>
+     </display>
+    </p>
+    <control class="electronics/control/slider" role="slider" id="Slider1" >
+     <p key="pos" >(-3.400000000000e+01,1.200000000000e+01)</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+    </control>
+    <pad class="electronics/terminal" pid="3723" role="t1,terminal" id="electronics_terminal41" >
+     <p key="pos" >(0.000000000000e+00,-3.200000000000e+01)</p>
+     <p key="orientation" >-1.570796326795e+00</p>
+     <p key="pad-length" >2.800000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,-4.000000000000e+00)</p>
+    </pad>
+    <pad class="electronics/terminal" pid="3724" role="t2,terminal" id="electronics_terminal42" >
+     <p key="pos" >(0.000000000000e+00,3.200000000000e+01)</p>
+     <p key="orientation" >1.570796326795e+00</p>
+     <p key="pad-length" >2.800000000000e+01</p>
+     <p key="id" type="string" >
+      <validator label="string-validator" >
+       <v type="string" >[a-zA-Z0-9_\- /]+</v>
+      </validator>
+     </p>
+     <p key="start" >(0.000000000000e+00,4.000000000000e+00)</p>
+    </pad>
+   </part>
+   <p class="electronics/*" key="meta-controlpane" >
+    <v type="string" >electronics/ui/scene-visual</v>
+    <v type="string" >electronics/ui/scene-simulation</v>
+    <v type="string" >electronics/ui/scene-meters</v>
+    <v type="string" >electronics/ui/scene-logic</v>
+    <v type="string" >electronics/ui/scene-partids</v>
+   </p>
+   <p class="electronics/*" key="option-indestructible" >true</p>
+   <p class="motion/*" key="origin-pos" >(3.850000000000e+02,2.890000000000e+02)</p>
+   <p class="motion/*" key="coefficient-of-restitution" >1.000000000000e+00</p>
+  </scene>
+  <scene class="core/default-scene" id="Scene 2" >
+   <p key="width" />
+   <p key="height" />
+   <p key="background-image" >
+    <validator label="resource-validator" >
+     <v type="value-array" >
+      <v type="value-map" >
+       <v key="label" type="string" >None</v>
+       <v key="rez" type="resource" />
+      </v>
+      <v type="value-map" >
+       <v key="label" type="string" >House (Appliances)</v>
+       <v key="rez" type="resource" >product/backgrounds/house_for_appliances</v>
+      </v>
+      <v type="value-map" >
+       <v key="label" type="string" >House (Inside)</v>
+       <v key="rez" type="resource" >product/backgrounds/house_inside</v>
+      </v>
+      <v type="value-map" >
+       <v key="label" type="string" >House (Outside)</v>
+       <v key="rez" type="resource" >product/backgrounds/house_outside</v>
+      </v>
+      <v type="value-map" >
+       <v key="label" type="string" >Kit (horizontal)</v>
+       <v key="rez" type="resource" >product/backgrounds/kit_horizontal</v>
+      </v>
+      <v type="value-map" >
+       <v key="label" type="string" >Kit (vertical)</v>
+       <v key="rez" type="resource" >product/backgrounds/kit_vertical</v>
+      </v>
+     </v>
+    </validator>
+   </p>
+   <p key="id" type="string" >
+    <validator label="string-validator" >
+     <v type="string" >^\S(.{0,28})(?=\S?$)</v>
+    </validator>
+   </p>
+   <p class="electronics/*" key="meta-controlpane" >
+    <v type="string" >electronics/ui/scene-visual</v>
+    <v type="string" >electronics/ui/scene-simulation</v>
+    <v type="string" >electronics/ui/scene-meters</v>
+    <v type="string" >electronics/ui/scene-logic</v>
+    <v type="string" >electronics/ui/scene-partids</v>
+   </p>
+  </scene>
+ </model>
+</document>

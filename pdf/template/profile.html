@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Profil - {{ user_profile.username }}{% endblock %}
+
+{% block extra_head %}
+<style>
+  body {
+    background-color: #e8f4fb;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 15px;
+    border: none;
+    padding-top: 0px;
+   
+  
+  }
+  .btn-custom {
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 14px;
+  }
+
+  .btn-primary { background-color: #088cff; color: white; }
+  .btn-primary:hover { background-color: #1565c0; }
+
+  .btn-success { background-color: #ffcc00; color: white; }
+  .btn-success:hover { background-color: #2e7d32; }
+
+  .btn-warning { background-color: #ffa726; color: white; }
+  .btn-warning:hover { background-color: #fb8c00; }
+
+  .btn-danger { background-color: #ff0400; color: white; }
+  .btn-danger:hover { background-color: #ff0101; }
+
+  .btn-info { background-color: #00aeff; color: white; }
+  .btn-info:hover { background-color: #01a6ff; }
+
+  .list-group-item {
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  .rounded-circle {
+    object-fit: cover;
+    border: 3px solid #ddd;
+  }
+
+  h2, h4 {
+    font-weight: 600;
+    color: #333;
+  }
+</style>
+{% endblock %}
+
+<header>
+  <div class="logo">GatyShare</div>
+  
+  <div class="menu">
+    <a href="{% url 'home' %}"><i class="fas fa-home"></i> Accueil</a>
+    {% if request.user.is_authenticated %}
+      <a href="{% url 'profile' request.user.username %}"><i class="fas fa-user"></i> Mon Profil</a>
+    {% endif %}
+  </div>
+</header>
+
+{% block content %}
+<div class="container mt-5 pt-4">
+  <div class="card mx-auto" style="max-width: 850px;">
+    <div class="text-center mb-4">
+      <h2>{{ user_profile.username }}</h2>
+      {% if profile.photo %}
+        <img src="{{ profile.photo.url }}" alt="Photo de profil" class="rounded-circle mt-2" style="width:120px; height:120px;">
+      {% else %}
+        <img src="{% static 'default_profile.png' %}" alt="Photo par défaut" class="rounded-circle mt-2" style="width:120px; height:120px;">
+      {% endif %}
+
+      {% if profile.bio %}
+        <p class="mt-3 text-muted">{{ profile.bio }}</p>
+      {% endif %}
+    </div>
+
+    {% if user_profile == request.user %}
+    <div class="mb-3 text-end">
+      <a href="{% url 'create' %}" class="btn btn-success btn-sm btn-custom">Ajouter un fichier</a>
+      <a href="{% url 'edit_profile' user_profile.username %}" class="btn btn-primary btn-sm btn-custom">Modifier profil</a>
+    </div>
+
+    {% if demandes %}
+    <div class="mt-4">
+      <h4>Demandes d'accès reçues</h4>
+      <ul class="list-group">
+        {% for demande in demandes %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ demande.demandeur.username }}</strong> veut accéder à <strong>{{ demande.fichier.titre }}</strong>
+          </div>
+          <div>
+            <a href="{% url 'accepter_demande' demande.id %}" class="btn btn-success btn-sm btn-custom">Accepter</a>
+            <a href="{% url 'refuser_demande' demande.id %}" class="btn btn-danger btn-sm btn-custom">Refuser</a>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% endif %}
+
+    {% if fichiers %}
+    <h4 class="mt-4">Mes fichiers</h4>
+    <ul class="list-group">
+      {% for fichier in fichiers %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          {% with fichier.fichier.name|lower as filename %}
+            {% if ".pdf" in filename %}
+              <i class="fas fa-file-pdf text-danger me-2"></i>
+            {% elif ".doc" in filename or ".docx" in filename %}
+              <i class="fas fa-file-word text-primary me-2"></i>
+            {% elif ".xls" in filename or ".xlsx" in filename %}
+              <i class="fas fa-file-excel text-success me-2"></i>
+            {% elif ".ppt" in filename or ".pptx" in filename %}
+              <i class="fas fa-file-powerpoint text-warning me-2"></i>
+            {% elif ".jpg" in filename or ".jpeg" in filename or ".png" in filename %}
+              <i class="fas fa-file-image text-info me-2"></i>
+            {% elif ".zip" in filename or ".rar" in filename %}
+              <i class="fas fa-file-archive text-muted me-2"></i>
+            {% elif ".mp4" in filename or ".mkv" in filename %}
+              <i class="fas fa-file-video text-dark me-2"></i>
+            {% elif ".mp3" in filename %}
+              <i class="fas fa-file-audio text-secondary me-2"></i>
+            {% else %}
+              <i class="fas fa-file me-2"></i>
+            {% endif %}
+          {% endwith %}
+          <strong>{{ fichier.titre }}</strong>
+          <small class="text-muted"> - {{ fichier.description|default:"Pas de description" }}</small>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          {% if fichier.peut_voir or fichier.utilisateur == request.user %}
+            {% if fichier.peut_telecharger or fichier.utilisateur == request.user %}
+              <a href="{{ fichier.fichier.url }}" download class="btn btn-primary btn-sm btn-custom">Télécharger</a>
+              {% if fichier.utilisateur == request.user %}
+                <a href="{% url 'modifier_fichier' fichier.id %}" class="btn btn-warning btn-sm btn-custom">Modifier</a>
+                <a href="{% url 'delete' fichier.id %}" class="btn btn-danger btn-sm btn-custom" onclick="return confirm('Confirmer la suppression ?')">Supprimer</a>
+              {% endif %}
+            {% else %}
+              <button class="btn btn-secondary btn-sm btn-custom" disabled>Téléchargement interdit</button>
+            {% endif %}
+          {% else %}
+            <span class="text-muted">Fichier privé</span>
+            {% if fichier.utilisateur != request.user %}
+            {% if fichier.id %}
+            <a href="{% url 'demander_acces' fichier.id %}" class="btn btn-blue">
+            <i class="fas fa-lock"></i> Demander accès
+            </a>
+            {% endif %}
+            {% endif %}
+
+            </a>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-muted text-center">Aucun fichier publié.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

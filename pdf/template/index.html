@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Accueil - GatyShare</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="{% static 'css/mdb.min.css' %}" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e8f4fb;
+      color: #333;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #2196f3;
+    }
+
+    .menu a {
+      margin-left: 20px;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .menu a:hover {
+      color: #2196f3;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .file-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+      transition: transform 0.2s;
+    }
+
+    .file-card:hover {
+      transform: scale(1.02);
+    }
+
+    .file-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .file-title {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #2196f3;
+    }
+
+    .file-description {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .file-actions .btn {
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-right: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .file-actions .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-yellow {
+      background-color: #ffc107;
+      color: black;
+    }
+
+    .btn-red {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .btn-green {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    .btn-white {
+      background-color: white;
+      border: 1px solid #ccc;
+      color: #333;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 10px;
+      background-color: #f5f5f5;
+      font-size: 0.9rem;
+      color: #777;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">GatyShare</div>
+    <div class="menu">
+      <a href="{% url 'home' %}">Accueil</a>
+      <a href="#">Mes fichiers</a>
+      {% if request.user.is_authenticated %}
+      <a href="{% url 'profile' request.user.username %}">Mon Profil</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Fichier 1 -->
+    <div class="file-card">
+      <div class="file-header">
+        <span class="file-title">Rapport Annuel 2025.pdf</span>
+        <small>Partagé par <strong>gilson</strong></small>
+      </div>
+      <div class="file-description">
+        Contient les données statistiques de l’année complète.
+      </div>
+      <div class="file-actions">
+        <a href="#" class="btn btn-green"><i class="fas fa-download"></i> Télécharger</a>
+        <a href="#" class="btn btn-yellow"><i class="fas fa-thumbs-up"></i> Like</a>
+        <a href="#" class="btn btn-white"><i class="fas fa-share"></i> Partager</a>
+      </div>
+    </div>
+
+    <!-- Fichier 2 -->
+    <div class="file-card">
+      <div class="file-header">
+        <span class="file-title">Projet Web Django.zip</span>
+        <small>Partagé par <strong>kakashi</strong></small>
+      </div>
+      <div class="file-description">
+        Code source complet du projet avec base de données.
+      </div>
+      <div class="file-actions">
+        <a href="#" class="btn btn-green"><i class="fas fa-download"></i> Télécharger</a>
+        <a href="#" class="btn btn-yellow"><i class="fas fa-thumbs-up"></i> Like</a>
+        <a href="#" class="btn btn-white"><i class="fas fa-share"></i> Partager</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 GatyShare — Créé avec 💙 par Gilson. Tous droits réservés.
+  </footer>
+
+  <script src="{% static 'js/mdb.umd.min.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,408 @@
+ profile.html dabord
+
+ {% extends 'base.html' %}
+{% load static %}
+{% block title %}Profil - {{ user_profile.username }}{% endblock %}
+
+{% block extra_head %}
+<style>
+  
+</style>
+{% endblock %}
+
+<header>
+  <div class="logo">GatyShare</div>
+  <div class="menu">
+    <a href="{% url 'home' %}"><i class="fas fa-home"></i> Accueil</a>
+    {% if request.user.is_authenticated %}
+      <a href="{% url 'profile' request.user.username %}"><i class="fas fa-user"></i> Mon Profil</a>
+    {% endif %}
+  </div>
+</header>
+
+{% block content %}
+<div class="container mt-5 pt-4">
+  <div class="card mx-auto" style="max-width: 850px;">
+    <div class="text-center mb-4">
+      <h2>{{ user_profile.username }}</h2>
+      {% if profile.photo %}
+        <img src="{{ profile.photo.url }}" alt="Photo de profil" class="rounded-circle mt-2" style="width:120px; height:120px;">
+      {% else %}
+        <img src="{% static 'default_profile.png' %}" alt="Photo par défaut" class="rounded-circle mt-2" style="width:120px; height:120px;">
+      {% endif %}
+
+      {% if profile.bio %}
+        <p class="mt-3 text-muted">{{ profile.bio }}</p>
+      {% endif %}
+    </div>
+
+    {% if user_profile == request.user %}
+    <div class="mb-3 text-end">
+      <a href="{% url 'create' %}" class="btn btn-success btn-sm btn-custom">Ajouter un fichier</a>
+      <a href="{% url 'edit_profile' user_profile.username %}" class="btn btn-primary btn-sm btn-custom">Modifier profil</a>
+    </div>
+
+    {% if demandes %}
+    <div class="mt-4">
+      <h4>Demandes d'accès reçues</h4>
+      <ul class="list-group">
+        {% for demande in demandes %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ demande.demandeur.username }}</strong> veut accéder à <strong>{{ demande.fichier.titre }}</strong>
+          </div>
+          <div>
+            <a href="{% url 'accepter_demande' demande.id %}" class="btn btn-success btn-sm btn-custom">Accepter</a>
+            <a href="{% url 'refuser_demande' demande.id %}" class="btn btn-danger btn-sm btn-custom">Refuser</a>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% endif %}
+
+    {% if fichiers %}
+    <h4 class="mt-4">Mes fichiers</h4>
+    <ul class="list-group">
+      {% for fichier in fichiers %}
+      <li class="list-group-item d-flex justify-content-between align-items-center">
+        <div>
+          {% with fichier.fichier.name|lower as filename %}
+            {% if ".pdf" in filename %}
+              <i class="fas fa-file-pdf text-danger me-2"></i>
+            {% elif ".doc" in filename or ".docx" in filename %}
+              <i class="fas fa-file-word text-primary me-2"></i>
+            {% elif ".xls" in filename or ".xlsx" in filename %}
+              <i class="fas fa-file-excel text-success me-2"></i>
+            {% elif ".ppt" in filename or ".pptx" in filename %}
+              <i class="fas fa-file-powerpoint text-warning me-2"></i>
+            {% elif ".jpg" in filename or ".jpeg" in filename or ".png" in filename %}
+              <i class="fas fa-file-image text-info me-2"></i>
+            {% elif ".zip" in filename or ".rar" in filename %}
+              <i class="fas fa-file-archive text-muted me-2"></i>
+            {% elif ".mp4" in filename or ".mkv" in filename %}
+              <i class="fas fa-file-video text-dark me-2"></i>
+            {% elif ".mp3" in filename %}
+              <i class="fas fa-file-audio text-secondary me-2"></i>
+            {% else %}
+              <i class="fas fa-file me-2"></i>
+            {% endif %}
+          {% endwith %}
+          <strong>{{ fichier.titre }}</strong>
+          <small class="text-muted"> - {{ fichier.description|default:"Pas de description" }}</small>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          {% if fichier.peut_voir or fichier.utilisateur == request.user %}
+            {% if fichier.peut_telecharger or fichier.utilisateur == request.user %}
+              <a href="{{ fichier.fichier.url }}" download class="btn btn-primary btn-sm btn-custom">Télécharger</a>
+              {% if fichier.utilisateur == request.user %}
+                <a href="{% url 'modifier_fichier' fichier.id %}" class="btn btn-warning btn-sm btn-custom">Modifier</a>
+                <a href="{% url 'delete' fichier.id %}" class="btn btn-danger btn-sm btn-custom" onclick="return confirm('Confirmer la suppression ?')">Supprimer</a>
+              {% endif %}
+            {% else %}
+              <button class="btn btn-secondary btn-sm btn-custom" disabled>Téléchargement interdit</button>
+            {% endif %}
+          {% else %}
+            <span class="text-muted">Fichier privé</span>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-muted text-center">Aucun fichier publié.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+
+
+le modele
+
+
+
+from django.db import models 
+from django.contrib.auth.models import User
+
+
+
+class Fichier(models.Model):
+    titre = models.CharField(max_length=255)
+    description = models.TextField(blank=True)
+    fichier = models.FileField(upload_to='fichiers/')
+    utilisateur = models.ForeignKey(User, on_delete=models.CASCADE)
+    date_partage = models.DateTimeField(auto_now_add=True, null=True)
+
+    def __str__(self):
+        return self.fichier.name
+
+
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile')
+    photo = models.ImageField(upload_to='photos_profil/', default='default.jpg')
+    bio = models.TextField(blank=True)
+
+    def __str__(self):
+        return self.user.username
+
+
+class DemandeAcces(models.Model):
+    demandeur = models.ForeignKey(User, related_name='demandes_faites', on_delete=models.CASCADE)
+    proprietaire = models.ForeignKey(User, related_name='demandes_recues', on_delete=models.CASCADE)
+    fichier = models.ForeignKey(Fichier, on_delete=models.CASCADE)
+    date_demande = models.DateTimeField(auto_now_add=True)
+    accepte = models.BooleanField(null=True)  # None = en attente
+    ACCEPTE = 'accepté'
+    REFUSE = 'refusé'
+
+    def __str__(self):
+        return f"Demande de {self.demandeur} à {self.proprietaire} pour {self.fichier}"
+
+
+
+        mon views.py 
+
+
+
+
+        from django.shortcuts import render, redirect
+from .models import Fichier
+from django.shortcuts import get_object_or_404 
+from .forms import FichiersForm
+from .forms import Fichier
+from django.contrib.auth.decorators import login_required
+from .forms import CustomUserCreationForm
+from django.shortcuts import redirect
+from django.contrib.auth import login
+from django.shortcuts import render
+from django.contrib.auth.views import LoginView
+from django.urls import reverse_lazy
+from django.contrib import messages
+from django.shortcuts import render, get_object_or_404
+from django.contrib.auth.models import User
+from .import views
+from django.shortcuts import render, get_object_or_404, redirect
+from django.shortcuts import get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import get_object_or_404, redirect
+from .models import Fichier
+from django.contrib.auth.decorators import login_required
+from .models import DemandeAcces
+from .forms import UserProfileForm
+from django.http import HttpResponse, HttpResponseForbidden
+from .models import Profile
+from .forms import FichierForm
+
+
+# Create your views here.
+def home(request):
+    utilisateur = request.user
+    return render(request, 'home.html', {'utilisateur':utilisateur})
+def choix_view(request):
+    return render(request, 'choix.html')
+def home_view(request):
+    return render(request, 'home.html')
+
+@login_required
+def profile_view(request, username):
+    user_profile = get_object_or_404(User, username=username)
+    fichiers = Fichier.objects.filter(utilisateur=user_profile)
+
+    # S’il s’agit du propriétaire connecté, on affiche les demandes reçues
+    demandes = []
+    if request.user == user_profile:
+        demandes = DemandeAcces.objects.filter(proprietaire=request.user, accepte__isnull=True)
+
+    context = {
+        'user_profile': user_profile,
+        'fichiers': fichiers,
+        'demandes': demandes,  # 🔥 à afficher dans le template
+    }
+    return render(request, 'profile.html', context)
+
+    
+
+
+@login_required
+def edit_profile(request, username):
+    user = get_object_or_404(User, username=username)
+    profile, created = Profile.objects.get_or_create(user=user)  # 🔥 création auto si absent
+
+    if request.method == 'POST':
+        form = UserProfileForm(request.POST, request.FILES, instance=profile, user=request.user)
+        if form.is_valid():
+            form.save()
+            return redirect('profile', username=form.cleaned_data['username'])
+    else:
+        form = UserProfileForm(instance=profile, user=request.user)
+
+    return render(request, 'edit_profile.html', {'form': form})
+@login_required
+def demandes_recues(request):
+    demandes = DemandeAcces.objects.filter(proprietaire=request.user, statut='en_attente')
+    return render(request, 'demandes_recues.html', {'demandes': demandes})
+ 
+@login_required
+def demander_acces(request, fichier_id):
+    fichier = get_object_or_404(Fichier, id=fichier_id)
+    proprietaire = fichier.utilisateur
+
+
+    if not DemandeAcces.objects.filter(demandeur=request.user, fichier=fichier).exists():
+        DemandeAcces.objects.create(
+            demandeur=request.user,
+            proprietaire=proprietaire,
+            fichier=fichier
+        )
+    return redirect('profile', username=proprietaire.username)
+
+
+
+@login_required
+def demandes_recues(request):
+    demandes = DemandeAcces.objects.filter(fichier__utilisateur=request.user, accepte=None)
+    return render(request, 'demandes_recues.html', {'demandes': demandes})
+
+
+    return render(request, 'demandes_recues.html', {'demandes': demandes})
+
+@login_required
+def accepter_demande(request, demande_id):
+    demande = get_object_or_404(DemandeAcces, id=demande_id, proprietaire=request.user)
+    demande.statut = 'accepte'
+    demande.save()
+    return redirect('demandes_recues')
+
+
+
+@login_required
+def refuser_demande(request, demande_id):
+    demande = get_object_or_404(DemandeAcces, id=demande_id, proprietaire=request.user)
+    demande.statut = 'refuse'
+    demande.save()
+    return redirect('demandes_recues')
+
+def register(request):
+    if request.method == 'POST':
+        form =CustomUserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = CustomUserCreationForm()
+    return render(request, 'register.html', {'form':form})
+
+class NewLoginView(LoginView):
+    template_name = 'new_login.html'
+
+    
+@login_required
+def index(request):
+    fichier = Fichier.objects.all().order_by('-date_partage')
+    utilisateur = request.user
+    return render(request, 'home.html', {'fichier': fichier, 'utilisateur': utilisateur})
+
+@login_required
+def create_fichier(request):
+    if request.method == 'POST':
+        form = FichiersForm(request.POST, request.FILES)
+        if form.is_valid():
+            fichier = form.save(commit=False)
+            fichier.utilisateur = request.user
+            fichier.save()
+            return redirect('home')
+    else:
+        form = FichiersForm()
+    return render(request, 'create.html', {'form': form})
+
+    if form.is_valid():
+        fichier = form.save(commit=False)
+        fichier.utilisateur = request.user
+        fichier.save()
+
+
+        
+@login_required
+def delete_fichier(request, pk):
+    fichier = get_object_or_404(Fichier, pk=pk)
+    fichier.delete()
+    return redirect('home')
+
+from django.contrib.auth.decorators import login_required
+
+
+
+@login_required
+def partager_fichier(request, fichier_id):
+    fichier = get_object_or_404(Fichier, id=fichier_id, utilisateur=request.user)
+
+    # Récupère les amis avec demande acceptée
+    amis = User.objects.filter(
+        id__in=DemandeAcces.objects.filter(
+            fichier__utilisateur=request.user,
+            accepte=True
+        ).values_list('demandeur_id', flat=True)
+    )
+
+    if request.method == 'POST':
+        form = PartageFichierForm(request.POST, instance=fichier)
+        form.fields['amis_autorises'].queryset = amis
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = PartageFichierForm(instance=fichier)
+        form.fields['amis_autorises'].queryset = amis
+
+    return render(request, 'partager_fichier.html', {'form': form, 'fichier': fichier})
+
+
+@login_required
+def modifier_fichier(request, fichier_id):
+    fichier = get_object_or_404(Fichier, id=fichier_id, utilisateur=request.user)
+
+    if request.method == 'POST':
+        form = FichierForm(request.POST, request.FILES, instance=fichier)
+        if form.is_valid():
+            form.save()
+            return redirect('home')  # ou 'profile' si tu veux le rediriger vers son profil
+    else:
+        form = FichierForm(instance=fichier)
+
+    return render(request, 'modifier_fichier.html', {'form': form, 'fichier': fichier})
+
+
+
+
+
+
+
+    settings.py 
+
+    LANGUAGE_CODE = 'en-us'
+
+TIME_ZONE = 'UTC'
+
+USE_I18N = True
+
+USE_TZ = True
+
+
+# Static files (CSS, JavaScript, Images)
+# https://docs.djangoproject.com/en/4.2/howto/static-files/
+
+STATIC_URL = 'static/'
+
+# Default primary key field type
+# https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/home/'
+
+STATICFILES_DIRS = [BASE_DIR /'pdf' / 'static']
+STATIC_ROOT = BASE_DIR /'staticfiles'

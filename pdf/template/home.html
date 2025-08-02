@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Accueil - GatyShare</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="{% static 'css/mdb.min.css' %}" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e8f4fb;
+      color: #333;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #2196f3;
+    }
+    .menu{
+      background-color: white;
+    }
+
+    .menu a {
+      margin-left: 20px;
+      color: #333;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+
+    }
+
+    .menu a:hover {
+      color: #2196f3;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+      margin-left: 60px;
+    }
+
+    .file-actions{
+      padding-left: 30px;
+    }
+
+    .file-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      margin-bottom: 20px;
+      transition: transform 0.2s;
+    }
+
+    .file-card:hover {
+      transform: scale(1.02);
+    }
+
+    .file-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .file-title {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #2196f3;
+    }
+
+    .file-description {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .file-actions .btn {
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      margin-right: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .file-actions .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-yellow {
+      background-color: #ffc107;
+      color: black;
+    }
+
+    .btn-red {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .btn-green {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    .btn-white {
+      background-color: white;
+      border: 1px solid #ccc;
+      color: #333;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 10px;
+      background-color: #f5f5f5;
+      font-size: 0.9rem;
+      color: #777;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+
+<header>
+  <div class="logo">GatyShare</div>
+  <div class="menu">
+    <a href="{% url 'home' %}"><i class="fas fa-home"></i> Home</a>
+    {% if request.user.is_authenticated %}
+      <a href="{% url 'profile' request.user.username %}"><i class="fas fa-user"></i> Mon Profil</a>
+      <a href="#"><i class="fas fa-cog"></i> Paramètres</a>
+      <a href="#"><i class="fas fa-question-circle"></i> Aide</a>
+    {% endif %}
+  </div>
+</header>
+
+<div class="container">
+  <h1 class="text-center mb-4">Fichiers Partagés</h1>
+
+  {% for f in fichier %}
+    <div class="file-card">
+      <div class="file-header">
+        <span class="file-title">
+          {% with f.fichier.name|lower as filename %}
+            {% if ".pdf" in filename %}<i class="fas fa-file-pdf"></i>
+            {% elif ".doc" in filename or ".docx" in filename %}<i class="fas fa-file-word"></i>
+            {% elif ".xls" in filename or ".xlsx" in filename %}<i class="fas fa-file-excel"></i>
+            {% elif ".ppt" in filename or ".pptx" in filename %}<i class="fas fa-file-powerpoint"></i>
+            {% elif ".jpg" in filename or ".jpeg" in filename or ".png" in filename %}<i class="fas fa-file-image"></i>
+            {% elif ".zip" in filename or ".rar" in filename %}<i class="fas fa-file-archive"></i>
+            {% elif ".mp4" in filename or ".mkv" in filename %}<i class="fas fa-file-video"></i>
+            {% elif ".mp3" in filename %}<i class="fas fa-file-audio"></i>
+            {% else %}<i class="fas fa-file"></i>
+            {% endif %}
+          {% endwith %}
+          {{ f.titre }}
+        </span>
+        <small>Demander acces au profil de <h3><a href="{% url 'profile' f.utilisateur.username %}">{{ f.utilisateur.username }}</a></h3></small>
+      </div>
+      <div class="file-description">{{ f.description }}</div>
+
+      {% if user == f.utilisateur or user in f.utilisateurs_autorises.all %}
+        <div class="file-actions">
+          <a class="btn btn-green" href="{{ f.fichier.url }}" download><i class="fas fa-download"></i> Télécharger</a>
+         <button type="submit" class="btn btn-sm btn-outline-danger">❤️ Like ({{ f.Likes.count }})</button>
+
+          <a class="btn btn-white" href="{% url 'partager_fichier' f.id %}"><i class="fas fa-share"></i> Partager</a>
+          
+          <form method="post" action="{% url 'like_fichier' f.id %}" style="display:inline">
+            {% csrf_token %}
+            
+          </form>
+        </div>
+      {% else %}
+      
+        <a href="{% url 'demander_acces' f.id %}" class="">
+          <i class="fas fa-lock"></i> Fichier Privé
+        </a>
+      {% endif %}
+    </div>
+  {% empty %}
+    <p class="text-center">Aucun fichier disponible.</p>
+  {% endfor %}
+
+  <form action="{% url 'logout' %}" method="post" class="mt-4 text-center">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-red">
+      <i class="fas fa-sign-out-alt"></i> Se déconnecter
+    </button>
+  </form>
+</div>
+
+<footer>
+  &copy; 2025 GatyShare — Créé avec 💙 par Gilson. Tous droits réservés.
+</footer>
+
+<script src="{% static 'js/mdb.umd.min.js' %}"></script>
+</body>
+</html>

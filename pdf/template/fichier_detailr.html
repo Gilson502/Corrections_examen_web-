@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    </head>
+    
+    <body>
+        <p>DEBUG: {{ fichier }}</p>
+        <p>DEBUG: {{ commentaires|length }} commentaire(s)</p>
+        <p>DEBUG: {{ likes_count }} like(s)</p>
+        <h2>{{ fichier.titre }}</h2>
+        <p>Publié par <a href="{% url 'profil' fichier.auteur.id %}">{{ fichier.auteur.username }}</a></p>
+
+        <!-- Like -->
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" name="like" style="background:none; border:none; cursor:pointer;">
+            {% if user_liked %}❤️{% else %}🤍{% endif %}
+            {{ likes_count }} Likes
+            </button>
+        </form>
+
+         <!-- Commentaires -->
+        <h3>Commentaires</h3>
+        <ul>
+           {% for c in commentaires %}
+           <li><strong>{{ c.auteur.username }}</strong>: {{ c.contenu }} <small>({{ c.date|date:"d/m/Y H:i" }})</small></li>
+           {% empty %}
+           <li>Pas encore de commentaires.</li>
+           {% endfor %}
+        </ul>
+
+        <!-- Formulaire commentaire -->
+           <form method="post">
+               {% csrf_token %}
+               {{ form.as_p }}
+               <button type="submit" name="comment">Envoyer</button>
+          </form>
+    </body>
+</html>
